@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Runs the plugin's rspec suite inside the dv agent. Extra args replace the
+# default spec path, e.g. bin/check plugins/discourse-rfd/spec/services
+set -euo pipefail
+
+agent=${DV_AGENT:-rfd}
+specs=${*:-plugins/discourse-rfd/spec}
+dv run --name "$agent" -- bash -lc "
+  set -euo pipefail
+  cd /var/www/discourse
+  export RAILS_ENV=test LOAD_PLUGINS=1
+  bin/rake db:migrate >/dev/null
+  # System specs otherwise serve plugin CSS compiled from an older checkout.
+  rm -rf tmp/stylesheet-cache
+  bin/rspec $specs
+"

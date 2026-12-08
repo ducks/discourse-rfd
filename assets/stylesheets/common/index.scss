@@ -1,0 +1,93 @@
+@use "lib/viewport";
+
+.discourse-rfd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-right: var(--space-2);
+  font-size: var(--font-down-1);
+  white-space: nowrap;
+
+  &__number {
+    font-weight: bold;
+    color: var(--primary-high);
+  }
+
+  &__state {
+    padding: 0 var(--space-2);
+    border-radius: var(--d-border-radius);
+    background: var(--primary-low);
+    color: var(--primary-high);
+
+    &--discussion {
+      background: var(--tertiary-low);
+      color: var(--tertiary);
+    }
+
+    &--published {
+      background: var(--highlight-low);
+      color: var(--primary);
+    }
+
+    &--committed {
+      background: var(--success-low);
+      color: var(--success);
+    }
+
+    &--abandoned {
+      background: var(--primary-very-low);
+      color: var(--primary-medium);
+    }
+  }
+}
+
+.discourse-rfd-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+
+  &__main,
+  &__cosponsors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &__link {
+    margin: 0;
+    color: var(--primary-medium);
+  }
+
+  &__cosponsors-title {
+    color: var(--primary-medium);
+  }
+
+  &__cosponsor {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__no-cosponsors {
+    color: var(--primary-medium);
+    font-style: italic;
+  }
+
+  @include viewport.until(sm) {
+    padding: var(--space-2);
+  }
+}
+
+.discourse-rfd-registry {
+  &__filter {
+    margin-bottom: var(--space-4);
+  }
+
+  &__empty {
+    color: var(--primary-medium);
+  }
+}

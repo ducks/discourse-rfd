@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Lints with core's toolchain inside the dv agent. Core's bin/lint treats this
+# as an external plugin and wants its own Gemfile.lock and pnpm lockfile.
+set -euo pipefail
+
+agent=${DV_AGENT:-rfd}
+fix=${1:-}
+dv run --name "$agent" -- bash -lc "
+  set -euo pipefail
+  cd /var/www/discourse
+  p=plugins/discourse-rfd
+  mapfile -t rb < <(cd \"\$p\" && git ls-files -co --exclude-standard '*.rb' | sed \"s|^|\$p/|\")
+  mapfile -t js < <(cd \"\$p\" && git ls-files -co --exclude-standard '*.js' '*.gjs' '*.mjs' | sed \"s|^|\$p/|\")
+  mapfile -t pretty < <(cd \"\$p\" && git ls-files -co --exclude-standard '*.js' '*.gjs' '*.scss' '*.yml' | sed \"s|^|\$p/|\")
+  if [ '$fix' = '--fix' ]; then
+    bundle exec stree write \"\${rb[@]}\"
+    bundle exec rubocop -A \"\${rb[@]}\"
+    pnpm exec eslint --fix --no-warn-ignored \"\${js[@]}\"
+    pnpm exec prettier --write \"\${pretty[@]}\"
+  else
+    bundle exec rubocop \"\${rb[@]}\"
+    bundle exec stree check \"\${rb[@]}\"
+    pnpm exec eslint --no-warn-ignored \"\${js[@]}\"
+    pnpm exec prettier --check \"\${pretty[@]}\"
+  fi
+"

@@ -1,0 +1,42 @@
+en:
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          discourse_rfd: "RFD"
+  js:
+    action_codes:
+      rfd_state_ideation: "Moved to ideation %{when}"
+      rfd_state_discussion: "Opened for discussion %{when}"
+      rfd_state_published: "Published %{when}"
+      rfd_state_committed: "Committed %{when}"
+      rfd_state_abandoned: "Abandoned %{when}"
+      rfd_superseded: "Superseded by <a href='%{path}'>a newer RFD</a> %{when}"
+    discourse_rfd:
+      title: "RFDs"
+      registry_description: "Every Request for Discussion, newest first."
+      states:
+        ideation: "Ideation"
+        discussion: "Discussion"
+        published: "Published"
+        committed: "Committed"
+        abandoned: "Abandoned"
+      all_states: "All states"
+      change_state: "Change state"
+      cosponsors: "Co-sponsors"
+      no_cosponsors: "No co-sponsors yet"
+      cosponsor: "Co-sponsor"
+      withdraw: "Withdraw"
+      remove_cosponsor: "Remove %{username} as co-sponsor"
+      supersedes: "Supersedes"
+      superseded_by: "Superseded by"
+      supersede: "Mark superseded"
+      supersede_prompt: "Number of the RFD that replaces this one"
+      supersede_confirm: "Mark superseded"
+      columns:
+        number: "Number"
+        title: "Title"
+        state: "State"
+        author: "Author"
+        updated: "State changed"
+      empty: "No RFDs yet."

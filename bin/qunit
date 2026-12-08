@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# The dv image sets TESTEM_DEFAULT_BROWSER=Chromium; core only passes
+# --no-sandbox to its "Chrome" launcher (Playwright's Chromium).
+
+agent=${DV_AGENT:-rfd}
+dv run --name "$agent" -- bash -lc \
+  'cd /var/www/discourse && TESTEM_DEFAULT_BROWSER=Chrome LOAD_PLUGINS=1 bin/rake "plugin:qunit[discourse-rfd]"'

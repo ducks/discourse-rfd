@@ -1,0 +1,8 @@
+en:
+  site_settings:
+    discourse_rfd_enabled: "Enable numbered Request for Discussion (RFD) topics."
+    discourse_rfd_categories: "New topics in these categories become RFDs and get the next RFD number."
+  discourse_rfd:
+    errors:
+      unknown_rfd: "There is no RFD with that number."
+      supersede_self: "An RFD can't supersede itself."
