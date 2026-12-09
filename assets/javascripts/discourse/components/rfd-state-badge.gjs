@@ -1,7 +1,7 @@
 import { concat } from "@ember/helper";
 import { i18n } from "discourse-i18n";
 
-<template>
+export default <template>
   <span class="discourse-rfd-badge">
     <span class="discourse-rfd-badge__number">{{@label}}</span>
     <span
