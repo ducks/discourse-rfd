@@ -45,3 +45,23 @@ module DiscourseRfd
     end
   end
 end
+
+# == Schema Information
+#
+# Table name: discourse_rfd_rfds
+#
+#  id               :bigint           not null, primary key
+#  number           :integer          not null
+#  state            :integer          default("ideation"), not null
+#  state_changed_at :datetime
+#  created_at       :datetime         not null
+#  updated_at       :datetime         not null
+#  superseded_by_id :bigint
+#  topic_id         :integer          not null
+#
+# Indexes
+#
+#  index_discourse_rfd_rfds_on_number            (number) UNIQUE
+#  index_discourse_rfd_rfds_on_superseded_by_id  (superseded_by_id)
+#  index_discourse_rfd_rfds_on_topic_id          (topic_id) UNIQUE
+#
